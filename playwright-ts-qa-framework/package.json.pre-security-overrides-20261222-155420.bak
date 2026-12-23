@@ -1,0 +1,20 @@
+{
+  "name": "playwright-ts-qa-framework",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --project=chromium --project=mobile-chrome tests/ui",
+    "test:api": "playwright test --project=api",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "report": "playwright show-report",
+    "postman": "newman run postman/booker.postman_collection.json -r cli,junit --reporter-junit-export results/newman.xml"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^22.0.0",
+    "newman": "^6.2.0",
+    "typescript": "^5.6.0"
+  }
+}

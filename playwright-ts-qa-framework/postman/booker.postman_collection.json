@@ -1,0 +1,18 @@
+{
+  "info": { "name": "Restful Booker smoke", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "base", "value": "https://restful-booker.herokuapp.com" }],
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{base}}/ping" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('201 Created', () => pm.response.to.have.status(201));"] } }] },
+    { "name": "Create booking", "request": { "method": "POST", "url": "{{base}}/booking",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"firstname\":\"Sri\",\"lastname\":\"Akella\",\"totalprice\":100,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2027-02-01\",\"checkout\":\"2027-02-02\"}}" } },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('200 OK', () => pm.response.to.have.status(200));",
+        "pm.test('has id', () => pm.expect(pm.response.json().bookingid).to.be.a('number'));",
+        "pm.collectionVariables.set('id', pm.response.json().bookingid);",
+        "pm.test('under 2s', () => pm.expect(pm.response.responseTime).to.be.below(2000));" ] } }] },
+    { "name": "Get booking", "request": { "method": "GET", "url": "{{base}}/booking/{{id}}" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('name matches', () => pm.expect(pm.response.json().firstname).to.eql('Sri'));"] } }] }
+  ]
+}

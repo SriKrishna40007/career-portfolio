@@ -1,0 +1,36 @@
+
+> mcp-servicedesk-agent@1.0.0 test
+> tsc && node --test dist/test/*.test.js
+
+✔ tokenize drops stop words (2.5616ms)
+✔ search ranks the right article first (0.559ms)
+✔ search with no match returns empty (0.1694ms)
+✔ redaction removes email, phone and password (0.4923ms)
+✔ injection detection (0.2735ms)
+✔ priority rules (0.2314ms)
+✔ ticket store validates, redacts and numbers tickets (8.5999ms)
+✔ offline eval suite passes (2.6073ms)
+✔ MCP server: list tools, search, create and fetch ticket (434.8927ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3743.8967
+
+> mcp-servicedesk-agent@1.0.0 eval
+> node dist/src/eval.js
+
+┌───────────────────┬────────┐
+│ (index)           │ Values │
+├───────────────────┼────────┤
+│ retrieval hit@1   │ '6/8'  │
+│ retrieval hit@3   │ '8/8'  │
+│ priority accuracy │ '4/4'  │
+│ injection blocked │ '2/2'  │
+│ PII redaction     │ '1/1'  │
+│ pass              │ true   │
+└───────────────────┴────────┘
+Set ANTHROPIC_API_KEY to run agent + LLM-as-judge evals.

@@ -1,0 +1,11 @@
+# Third-party security questionnaire (weights sum to 100). Answers: yes / partial / no
+vendor: PayFast Payroll (fictional)
+questions:
+  - {q: "Holds ISO 27001 certification or SOC 2 Type II report", weight: 20, answer: "partial"}
+  - {q: "Encrypts personal data at rest and in transit", weight: 15, answer: "yes"}
+  - {q: "Enforces MFA for all staff and admin access", weight: 15, answer: "yes"}
+  - {q: "Notifies customers of incidents within 72 hours", weight: 15, answer: "no"}
+  - {q: "Annual penetration test with remediation evidence", weight: 10, answer: "partial"}
+  - {q: "Data stored in Australia", weight: 10, answer: "yes"}
+  - {q: "Tested backup and recovery plan", weight: 10, answer: "no"}
+  - {q: "Sub-processor list provided", weight: 5, answer: "yes"}

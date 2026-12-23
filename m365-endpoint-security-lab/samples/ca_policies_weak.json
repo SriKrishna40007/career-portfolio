@@ -1,0 +1,11 @@
+[
+  {"displayName": "Old MFA pilot", "state": "enabledForReportingButNotEnforced",
+   "conditions": {"clientAppTypes": ["all"], "users": {"includeUsers": ["All"]}},
+   "grantControls": {"operator": "OR", "builtInControls": ["mfa"]}},
+  {"displayName": "Block outside AU", "state": "enabled",
+   "conditions": {"clientAppTypes": ["all"], "users": {"includeUsers": ["All"]}},
+   "grantControls": {"operator": "OR", "builtInControls": ["block"]}},
+  {"displayName": "Legacy test", "state": "disabled",
+   "conditions": {"clientAppTypes": ["other"], "users": {"includeUsers": ["All"]}},
+   "grantControls": {"operator": "OR", "builtInControls": ["block"]}}
+]

@@ -1,0 +1,75 @@
+<!--
+  Custom Wazuh detections for the home SOC lab (rule IDs 100100-100199).
+  Source: Windows endpoint with Sysmon, events collected from the Microsoft-Windows-Sysmon/Operational channel.
+  Validate after copying to /var/ossec/etc/rules/local_rules.xml with: /var/ossec/bin/wazuh-logtest
+-->
+<group name="soclab,sysmon,">
+
+  <rule id="100100" level="10">
+    <decoded_as>windows_eventchannel</decoded_as>
+    <field name="win.system.channel">^Microsoft-Windows-Sysmon/Operational$</field>
+    <field name="win.system.eventID">^1$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\s-(e|en|enc|encodedcommand)\s+[A-Za-z0-9+/=]{20,}</field>
+    <description>PowerShell started with an encoded command (possible obfuscation)</description>
+    <mitre><id>T1059.001</id><id>T1027</id></mitre>
+  </rule>
+
+  <rule id="100101" level="10">
+    <decoded_as>windows_eventchannel</decoded_as>
+    <field name="win.system.channel">^Microsoft-Windows-Sysmon/Operational$</field>
+    <field name="win.system.eventID">^1$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\schtasks\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)/create</field>
+    <description>Scheduled task created from the command line (persistence)</description>
+    <mitre><id>T1053.005</id></mitre>
+  </rule>
+
+  <rule id="100102" level="12">
+    <decoded_as>windows_eventchannel</decoded_as>
+    <field name="win.system.channel">^Microsoft-Windows-Sysmon/Operational$</field>
+    <field name="win.system.eventID">^13$</field>
+    <field name="win.eventdata.targetObject" type="pcre2">(?i)\\Software\\Microsoft\\Windows\\CurrentVersion\\Run(Once)?\\</field>
+    <description>Registry Run key modified (persistence)</description>
+    <mitre><id>T1547.001</id></mitre>
+  </rule>
+
+  <rule id="100103" level="8">
+    <decoded_as>windows_eventchannel</decoded_as>
+    <field name="win.system.channel">^Microsoft-Windows-Sysmon/Operational$</field>
+    <field name="win.system.eventID">^1$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\net1?\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\suser\s+\S+\s+\S+\s+/add</field>
+    <description>Local user account created with net.exe</description>
+    <mitre><id>T1136.001</id></mitre>
+  </rule>
+
+  <rule id="100104" level="8">
+    <decoded_as>windows_eventchannel</decoded_as>
+    <field name="win.system.channel">^Microsoft-Windows-Sysmon/Operational$</field>
+    <field name="win.system.eventID">^1$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(whoami\s+/all|net\s+group\s+"?domain admins|nltest\s+/domain_trusts)</field>
+    <description>Account / domain discovery command</description>
+    <mitre><id>T1033</id><id>T1087</id></mitre>
+  </rule>
+
+  <rule id="100105" level="12">
+    <decoded_as>windows_eventchannel</decoded_as>
+    <field name="win.system.channel">^Microsoft-Windows-Sysmon/Operational$</field>
+    <field name="win.system.eventID">^1$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(vssadmin|wmic)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)shadow(copy)?\s+delete|delete\s+shadows</field>
+    <description>Shadow copies deleted (ransomware precursor)</description>
+    <mitre><id>T1490</id></mitre>
+  </rule>
+
+  <rule id="100110" level="12">
+    <decoded_as>windows_eventchannel</decoded_as>
+    <field name="win.system.channel">^Microsoft-Windows-Sysmon/Operational$</field>
+    <field name="win.system.eventID">^3$</field>
+    <list field="win.eventdata.destinationIp" lookup="address_match_key">etc/lists/malicious-ips</list>
+    <description>Connection to an IP on the threat-intel blocklist</description>
+    <mitre><id>T1071</id></mitre>
+  </rule>
+
+</group>

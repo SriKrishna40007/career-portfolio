@@ -1,0 +1,11 @@
+[
+  {"DisplayName": "CA001 - Require MFA for all users", "State": "enabled",
+   "Conditions": {"ClientAppTypes": ["all"], "Users": {"IncludeUsers": ["All"], "ExcludeGroups": ["bg-1"]}},
+   "GrantControls": {"Operator": "OR", "BuiltInControls": ["mfa"]}},
+  {"DisplayName": "CA002 - Block legacy authentication", "State": "enabled",
+   "Conditions": {"ClientAppTypes": ["exchangeActiveSync", "other"], "Users": {"IncludeUsers": ["All"], "ExcludeGroups": ["bg-1"]}},
+   "GrantControls": {"Operator": "OR", "BuiltInControls": ["block"]}},
+  {"DisplayName": "CA003 - Admins require MFA and a compliant device", "State": "enabled",
+   "Conditions": {"ClientAppTypes": ["all"], "Users": {"IncludeRoles": ["62e90394-69f5-4237-9190-012177145e10"], "ExcludeGroups": ["bg-1"]}},
+   "GrantControls": {"Operator": "AND", "BuiltInControls": ["mfa", "compliantDevice"]}}
+]

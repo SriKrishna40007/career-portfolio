@@ -1,0 +1,27 @@
+# Three targets: run locally on DuckDB, or against PostgreSQL / Snowflake (free trial).
+modern_data_portfolio:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: warehouse.duckdb
+      threads: 4
+    postgres:
+      type: postgres
+      host: "{{ env_var('PG_HOST', 'localhost') }}"
+      port: "{{ env_var('PG_PORT', '5432') | int }}"
+      user: "{{ env_var('PG_USER', 'postgres') }}"
+      password: "{{ env_var('PG_PASSWORD', '') }}"
+      dbname: "{{ env_var('PG_DB', 'retail') }}"
+      schema: analytics
+      threads: 4
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', '') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', '') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD', '') }}"
+      role: TRANSFORMER
+      warehouse: COMPUTE_WH
+      database: RETAIL
+      schema: ANALYTICS
+      threads: 4

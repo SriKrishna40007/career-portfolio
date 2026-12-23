@@ -1,0 +1,51 @@
+# Essential Eight strategies mapped to ISO/IEC 27001:2022 Annex A, NIST CSF 2.0 categories and APRA CPS 234 themes.
+# Requirement text is a plain-language summary written for this project (see the ASD Essential Eight Maturity Model for the source).
+controls:
+  - id: E8-1
+    name: Application control
+    ml1: Only approved programs can run from user-writable locations on workstations.
+    iso27001: ["8.19", "8.7"]
+    nist_csf: ["PR.PS"]
+    cps234: ["Implementation of controls"]
+  - id: E8-2
+    name: Patch applications
+    ml1: Internet-facing and office/browser/PDF software patched within set timeframes; unsupported apps removed.
+    iso27001: ["8.8"]
+    nist_csf: ["ID.RA", "PR.PS"]
+    cps234: ["Implementation of controls"]
+  - id: E8-3
+    name: Configure Microsoft Office macro settings
+    ml1: Macros blocked for users without a business need; internet macros blocked.
+    iso27001: ["8.9", "8.7"]
+    nist_csf: ["PR.PS"]
+    cps234: ["Implementation of controls"]
+  - id: E8-4
+    name: User application hardening
+    ml1: Browsers do not process web ads or Java from the internet; IE11 disabled or removed.
+    iso27001: ["8.9"]
+    nist_csf: ["PR.PS"]
+    cps234: ["Implementation of controls"]
+  - id: E8-5
+    name: Restrict administrative privileges
+    ml1: Privileged access validated on request; privileged accounts cannot browse the web or read email.
+    iso27001: ["8.2", "5.15", "5.18"]
+    nist_csf: ["PR.AA"]
+    cps234: ["Implementation of controls"]
+  - id: E8-6
+    name: Patch operating systems
+    ml1: Internet-facing and workstation/server OS patched within set timeframes; unsupported OS replaced.
+    iso27001: ["8.8"]
+    nist_csf: ["ID.RA", "PR.PS"]
+    cps234: ["Implementation of controls"]
+  - id: E8-7
+    name: Multi-factor authentication
+    ml1: MFA for internet-facing services and for users accessing important data online.
+    iso27001: ["8.5", "5.17"]
+    nist_csf: ["PR.AA"]
+    cps234: ["Implementation of controls"]
+  - id: E8-8
+    name: Regular backups
+    ml1: Backups of important data and settings performed, retained, restorable and tested; users cannot change or delete them.
+    iso27001: ["8.13"]
+    nist_csf: ["PR.DS", "RC.RP"]
+    cps234: ["Implementation of controls", "Testing control effectiveness"]

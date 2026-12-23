@@ -1,0 +1,10 @@
+# Evidence-based Essential Eight Maturity Level 1 self-assessment (fictional results for the sample organisation).
+# status: implemented | partial | not_implemented ; evidence: what an auditor would ask to see
+E8-1: {status: not_implemented, evidence: "No allow-listing policy in Intune"}
+E8-2: {status: partial, evidence: "Browsers auto-update; PDF reader 3 versions behind"}
+E8-3: {status: implemented, evidence: "Intune profile blocks internet macros (screenshot)"}
+E8-4: {status: partial, evidence: "Ad blocking not enforced"}
+E8-5: {status: partial, evidence: "Admins have separate accounts but can read email"}
+E8-6: {status: implemented, evidence: "Windows Update rings, 98% compliant (report)"}
+E8-7: {status: partial, evidence: "MFA on M365; VPN uses password only"}
+E8-8: {status: not_implemented, evidence: "No restore test in the last 12 months"}

@@ -1,0 +1,6 @@
+[
+  { "user": "standard_user", "pass": "secret_sauce", "ok": true },
+  { "user": "locked_out_user", "pass": "secret_sauce", "ok": false, "error": "locked out" },
+  { "user": "standard_user", "pass": "wrong", "ok": false, "error": "do not match" },
+  { "user": "", "pass": "", "ok": false, "error": "Username is required" }
+]

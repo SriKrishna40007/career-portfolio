@@ -1,0 +1,17 @@
+name: modern_data_portfolio
+version: "1.0.0"
+config-version: 2
+profile: modern_data_portfolio
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+models:
+  modern_data_portfolio:
+    staging: {+materialized: view, +schema: staging}
+    marts: {+materialized: table, +schema: marts}
+seeds:
+  modern_data_portfolio:
+    +schema: raw
+flags:
+  send_anonymous_usage_stats: false

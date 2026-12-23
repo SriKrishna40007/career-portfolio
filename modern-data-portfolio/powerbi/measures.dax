@@ -1,0 +1,9 @@
+// Power BI measures for the star schema (fct_sales + dim_date/dim_product/dim_customer).
+Net Revenue = SUM ( fct_sales[net_amount] )
+Gross Revenue = SUM ( fct_sales[gross_amount] )
+Lost Revenue = [Gross Revenue] - [Net Revenue]
+Orders = DISTINCTCOUNT ( fct_sales[order_id] )
+Avg Order Value = DIVIDE ( [Net Revenue], [Orders] )
+Net Revenue PY = CALCULATE ( [Net Revenue], SAMEPERIODLASTYEAR ( dim_date[date_day] ) )
+Net Revenue YoY % = DIVIDE ( [Net Revenue] - [Net Revenue PY], [Net Revenue PY] )
+Refund Rate % = DIVIDE ( CALCULATE ( [Orders], fct_sales[status] = "refunded" ), [Orders] )

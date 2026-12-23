@@ -1,0 +1,6 @@
+[
+  {"rule": {"id": "100100", "level": 10, "description": "PowerShell started with an encoded command", "mitre": {"id": ["T1059.001", "T1027"]}}},
+  {"rule": {"id": "100101", "level": 10, "description": "Scheduled task created", "mitre": {"id": ["T1053.005"]}}},
+  {"rule": {"id": "100102", "level": 12, "description": "Registry Run key modified", "mitre": {"id": ["T1547.001"]}}},
+  {"rule": {"id": "100104", "level": 8, "description": "Account discovery", "mitre": {"id": ["T1033", "T1087"]}}}
+]

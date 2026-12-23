@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+.terraform/
+*.tfstate*
+alerts*.json
+!samples/alerts_sample.json
+simulation/simulation-log.csv

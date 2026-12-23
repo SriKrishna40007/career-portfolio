@@ -1,0 +1,13 @@
+name: dbt-build
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install dbt-duckdb
+      - run: python scripts/generate_seeds.py
+      - run: dbt build --target duckdb
+        env: {DBT_PROFILES_DIR: .}

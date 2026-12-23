@@ -1,0 +1,64 @@
+# Sample risk register for a fictional 400-staff Melbourne logistics company ("Southbank Freight").
+organisation: Southbank Freight (fictional)
+risk_appetite: 12          # residual scores above this need a treatment plan and executive sign-off
+risks:
+  - id: R-001
+    title: Ransomware via phishing on unmanaged laptops
+    asset: Corporate workstations
+    threat: Phishing email delivers malware that encrypts file shares
+    likelihood: 4
+    impact: 5
+    controls: [E8-1, E8-3, E8-7, E8-8]
+    control_effectiveness: 0.4
+    owner: Head of IT
+    treatment: Mitigate
+  - id: R-002
+    title: Compromised admin account in Entra ID
+    asset: Identity platform
+    threat: Credential stuffing against a privileged account without phishing-resistant MFA
+    likelihood: 3
+    impact: 5
+    controls: [E8-5, E8-7]
+    control_effectiveness: 0.5
+    owner: Identity Lead
+    treatment: Mitigate
+  - id: R-003
+    title: Unpatched internet-facing VPN appliance
+    asset: Remote access gateway
+    threat: Exploitation of a published critical vulnerability
+    likelihood: 4
+    impact: 4
+    controls: [E8-2, E8-6]
+    control_effectiveness: 0.6
+    owner: Network Lead
+    treatment: Mitigate
+  - id: R-004
+    title: Third-party payroll provider data breach
+    asset: Employee personal information
+    threat: Supplier breach exposes staff tax file and bank details
+    likelihood: 2
+    impact: 5
+    controls: []
+    control_effectiveness: 0.0
+    owner: CFO
+    treatment: Transfer
+  - id: R-005
+    title: Backups not restorable after outage
+    asset: ERP database
+    threat: Backup job silently failing; restore never tested
+    likelihood: 3
+    impact: 4
+    controls: [E8-8]
+    control_effectiveness: 0.3
+    owner: Infrastructure Lead
+    treatment: Mitigate
+  - id: R-006
+    title: Generative AI tool leaks customer contracts
+    asset: Customer contracts
+    threat: Staff paste confidential documents into a public AI chatbot
+    likelihood: 3
+    impact: 3
+    controls: []
+    control_effectiveness: 0.0
+    owner: CISO
+    treatment: Mitigate
